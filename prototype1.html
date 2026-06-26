@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDC CANTEEN ver1</title>
+    <style>
+
+        body{
+            margin: 0;
+        }
+
+        html{
+            scroll-behavior: smooth;
+        }
+
+        .body{
+            height: 200dvh;
+            width: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: antiquewhite;
+        }
+
+        header{
+            display: flex;
+            width: 100%;
+            height: fit-content;
+            background-color: blue;
+            margin: 0;
+            color: white;
+            justify-content: center;
+        }
+
+        .food{
+            background: rgba(0,0,0,0.3);
+            margin: 10px;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            cursor: pointer;
+
+            
+        }
+
+        .info{
+            display: flex;
+            flex-direction: column;
+            margin-right: 7rem;
+            color: rgb(255, 255, 255);
+            font-family: 'Times New Roman', Times, serif;
+            
+        }
+
+        .info p{
+            margin: 0;
+        }
+
+        .info h1{
+            margin: 0;
+            margin-bottom: 5rem;
+        }
+
+        .food img{
+            height: 10rem;
+            width: 10rem;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.1);
+            margin-left: 10px;
+            margin-right: 10px;
+
+            
+        }
+
+        .orderPanel{
+            position: fixed;
+            top: 0;
+            height: 100dvh;
+            width: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background-color: antiquewhite;
+            visibility: hidden;
+            transition: transform 0.4s ease;
+            transform: translateX(-100%);
+            margin: 0;
+        }
+
+        .orderPanelVisible{
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .orderHeader{
+
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+        }
+
+        #exitOrderBtn{
+            height: 2rem;
+            width: 2rem;
+            background:none;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: xx-large;
+            color: white;
+            font-weight: 900;
+            position: fixed;
+            top: 0;
+            right: 0;
+        }
+
+        .orderPanel img{
+            height: 10rem;
+            width: 10rem;
+            border-radius: 15px;
+            background: rgba(0,0,0,0.1);
+            margin-left: 10px;
+            margin-right: 10px;
+            padding: 1rem;
+        }
+
+        .orderPanel button{
+            width: fit-content;
+            height: fit-content;
+            padding: 1rem;
+            border-radius: 12px;
+            color: bisque;
+            font-size: x-large;
+            font-weight: 900;
+            background-color: white;
+            border: bisque solid 2px;
+            justify-self: center;
+            display: flex;
+            margin-left: 3rem;
+            
+        }
+
+        .confirmationPanel{
+            height: fit-content;
+            width: 70dvw;
+            z-index: 1000;
+            position: fixed;
+            top: 50dvh;
+            padding: 3rem;
+            background-color: blanchedalmond;
+            visibility: hidden;
+            transition: transform 0.3s ease;
+            transform: translateY(100%);
+        }
+
+        .confirmationPanelVisible{
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .loginPanel{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    z-index: 9999;
+}
+
+.loginPanel h1{
+    color: white;
+    margin: 0;
+}
+
+.loginPanel input{
+    width: 250px;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+}
+
+.loginPanel button{
+    width: 150px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.foodReadyPopup{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.foodReadyPopupVisible{
+    visibility: visible;
+    opacity: 1;
+}
+        
+    </style>
+</head>
+<body>
+    <div class="loginPanel">
+    <h1>Login</h1>
+
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+
+    <button id="loginBtn">Login</button>
+</div>
+
+<div class="body">   
+    <header>
+        <h1>MDC CANTEEN</h1>
+    </header>
+
+    <div class="food" id="f">
+        <div class="info">
+            <h1>Burger</h1>
+            <p>Price: 20</p>
+        </div>
+        <img src="burger.avif" alt="">
+    </div>
+
+     <div class="food">
+        <div class="info">
+            <h1>hotdog</h1>
+            <p>Price: 15</p>
+        </div>
+        <img src="hotdog.webp" alt="">
+    </div>
+
+     <div class="food">
+        <div class="info">
+            <h1>Siopao</h1>
+            <p>Price: 18</p>
+        </div>
+        <img src="siopao.webp" alt="">
+    </div>
+
+     <div class="food">
+        <div class="info">
+            <h1>Fries</h1>
+            <p>Price: 20</p>
+        </div>
+        <img src="Crispy-Fries_8.webp" alt="">
+    </div>
+
+     <div class="food">
+        <div class="info">
+            <h1>Burger</h1>
+            <p>Price: 20</p>
+        </div>
+        <img src="" alt="">
+    </div>
+
+     <div class="food">
+        <div class="info">
+            <h1>Burger</h1>
+            <p>Price: 20</p>
+        </div>
+        <img src="" alt="">
+    </div>
+
+<div class="orderPanel">
+
+    <header class="orderHeader">
+        <h1>Order Panel</h1>
+        <button id="exitOrderBtn">X</button>
+    </header>
+
+    <h1>aling elma's burger</h1>
+    <img src="burger.avif" alt="">
+    <h2>20 Pesos</h2>
+
+    <button id="orderBtn">Order now</button>
+
+    <div class="confirmationPanel"><h1>Order Received!</h1>
+        <button id="okayBtn">Okay</button>
+    </div>
+
+</div>
+
+<div class="foodReadyPopup">
+    <h2>🔔 Notification</h2>
+    <p>Your food is ready!</p>
+    <button id="ok">Okay</button>
+</div>
+
+</div>
+
+<script>
+    const loginBtn = document.getElementById('loginBtn');
+const loginPanel = document.querySelector('.loginPanel');
+
+loginBtn.addEventListener('click', function(){
+    loginPanel.style.display = 'none';
+});
+
+    const f = document.getElementById('f');
+    const orderPanel = document.querySelector('.orderPanel');
+    const exitOrderBtn = document.getElementById('exitOrderBtn');
+
+    f.addEventListener('click' , function(){
+
+            orderPanel.classList.add('orderPanelVisible');
+
+    });
+
+    exitOrderBtn.addEventListener('click' , function(){
+
+        orderPanel.classList.remove('orderPanelVisible');
+
+    });
+
+    const orderBtn = document.getElementById('orderBtn');
+    const confirmationPanel = document.querySelector('.confirmationPanel');
+
+    orderBtn.addEventListener('click' , function(){
+
+        confirmationPanel.classList.add('confirmationPanelVisible');
+
+    });
+
+    const okayBtn = document.getElementById('okayBtn');
+     const foodReadyPopup = document.querySelector('.foodReadyPopup');
+    const ok = document.getElementById('ok');
+
+
+    okayBtn.addEventListener('click' , function(){
+
+        orderPanel.classList.remove('orderPanelVisible');
+     setTimeout(function () {
+    foodReadyPopup.classList.add('foodReadyPopupVisible');
+
+    
+
+    ok.addEventListener('click' , function(){
+        foodReadyPopup.classList.remove('foodReadyPopupVisible');
+    });
+
+}, 3000);
+
+    });
+
+   
+
+
+        
+
+
+
+</script>
+</body>
+</html>
